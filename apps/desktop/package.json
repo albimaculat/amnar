@@ -1,0 +1,35 @@
+{
+  "name": "@amnar/desktop",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev:web": "vite",
+    "build:web": "tsc --noEmit && vite build",
+    "build": "tauri build",
+    "dev": "tauri dev",
+    "tauri": "tauri",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@amnar/core": "workspace:*",
+    "@amnar/tokens": "workspace:*",
+    "@tauri-apps/api": "2.13.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.6.7",
+    "@amnar/react": "workspace:*",
+    "@amnar/i18n": "workspace:*"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@tauri-apps/cli": "2.13.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
+  }
+}

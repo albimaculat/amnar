@@ -1,0 +1,24 @@
+{
+  "name": "amnar",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@amnar/desktop",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write .",
+    "rust:test": "cargo test --workspace",
+    "rust:lint": "cargo clippy --workspace --all-targets -- -D warnings",
+    "build:packages": "turbo run build --filter=@amnar/core --filter=@amnar/web --filter=@amnar/react-native"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "tsdown": "0.23.11",
+    "turbo": "2.11.17"
+  }
+}

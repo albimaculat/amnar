@@ -1,0 +1,12 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build", "typecheck"],
+      "outputs": ["dist/**"]
+    },
+    "dev": { "cache": false, "persistent": true },
+    "test": { "inputs": ["src/**", "fixtures/**"] },
+    "typecheck": { "dependsOn": ["^typecheck"] }
+  }
+}

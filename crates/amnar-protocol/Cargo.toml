@@ -1,0 +1,12 @@
+[package]
+name = "amnar-protocol"
+description = "Wire protocol of Godox X-system Bluetooth triggers (X2T, XPro II, X3 Pro). Pure, no I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true

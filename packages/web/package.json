@@ -1,0 +1,53 @@
+{
+  "name": "@amnar/web",
+  "version": "0.1.0",
+  "description": "Web Bluetooth transport for @amnar/core: control Godox flashes from Chrome or Edge.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "godox",
+    "flash",
+    "web-bluetooth",
+    "bluetooth",
+    "ble",
+    "photography"
+  ],
+  "homepage": "https://github.com/albimaculat/amnar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/albimaculat/amnar.git",
+    "directory": "packages/web"
+  },
+  "bugs": "https://github.com/albimaculat/amnar/issues",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@amnar/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/web-bluetooth": "0.0.22",
+    "typescript": "7.1.2"
+  }
+}

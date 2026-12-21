@@ -1,0 +1,10 @@
+target
+dist
+node_modules
+pnpm-lock.yaml
+apps/desktop/src-tauri/gen
+packages/core/fixtures
+apps/mobile/src/uniwind-types.d.ts
+apps/mobile/ios
+apps/mobile/android
+apps/mobile/.expo

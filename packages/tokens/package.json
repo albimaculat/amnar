@@ -1,0 +1,10 @@
+{
+  "name": "@amnar/tokens",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "description": "Design tokens shared by desktop (Tailwind 4) and mobile (Uniwind).",
+  "exports": {
+    "./theme.css": "./theme.css"
+  }
+}

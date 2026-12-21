@@ -1,0 +1,21 @@
+[package]
+name = "amnar-cli"
+description = "Command-line control for Godox X-system flashes through a Bluetooth trigger."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[[bin]]
+name = "amnar"
+path = "src/main.rs"
+
+[dependencies]
+amnar-protocol.workspace = true
+amnar-ble.workspace = true
+tokio = { workspace = true, features = ["signal"] }
+btleplug.workspace = true
+uuid.workspace = true
+clap.workspace = true
+anyhow.workspace = true

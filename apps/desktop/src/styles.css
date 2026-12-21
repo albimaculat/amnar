@@ -1,0 +1,195 @@
+@import 'tailwindcss';
+
+@import '@amnar/tokens/theme.css';
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font: 14px/1.4 var(--font-sans);
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Value you can drag sideways (6 px = 0.1 stop) or double-click to type. */
+  .scrub {
+    cursor: ew-resize;
+    border-radius: 4px;
+  }
+  .scrub:hover {
+    background: var(--color-hover);
+  }
+  body.scrubbing,
+  body.scrubbing * {
+    cursor: ew-resize !important;
+  }
+  .edit-field {
+    outline: 1px solid var(--color-fg);
+    background: #111;
+    color: var(--color-fg);
+    border: 0;
+    font: inherit;
+    border-radius: 4px;
+    user-select: text;
+  }
+
+  /* Vertical fader */
+  .fader {
+    position: relative;
+    width: 46px;
+    cursor: ns-resize;
+    touch-action: none;
+  }
+  .fader-rail {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+    background: #262626;
+  }
+  .fader-fill {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--fader-color, var(--color-fg));
+  }
+  .fader-cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--fader-color, var(--color-fg));
+    transform: translateY(50%);
+  }
+  .fader-tick {
+    position: absolute;
+    left: 34px;
+    font-size: 10px;
+    color: var(--color-dim);
+    transform: translateY(50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .fader-below {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    background: repeating-linear-gradient(135deg, #1a1a1a 0 2px, transparent 2px 6px);
+  }
+
+  /* Equal-width segmented control */
+  .seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    border: 1px solid var(--color-line2);
+    border-radius: var(--radius-ctl);
+    overflow: hidden;
+  }
+  .seg > button {
+    padding: 5px 9px;
+    color: var(--color-mid);
+    font-size: 12px;
+    border-left: 1px solid var(--color-line2);
+  }
+  .seg > button:first-child {
+    border-left: 0;
+  }
+  .seg > button[aria-pressed='true'] {
+    background: var(--color-fg);
+    color: #000;
+    font-weight: 600;
+  }
+
+  .field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--color-line2);
+    border-radius: var(--radius-ctl);
+    text-align: left;
+    font-size: 13px;
+  }
+  .field:hover {
+    border-color: #555;
+  }
+
+  .ghost-btn {
+    border: 1px solid var(--color-line2);
+    border-radius: var(--radius-ctl);
+    color: var(--color-mid);
+  }
+  .ghost-btn:hover {
+    color: var(--color-fg);
+    border-color: #555;
+  }
+
+  /* Icon toggles: lit, held (set but muted by the master switch) or off. */
+  .ico {
+    color: var(--color-dim);
+  }
+  .ico[data-state='on'] {
+    color: var(--color-fg);
+  }
+  .ico[data-state='held'] {
+    color: var(--color-held);
+  }
+
+  [data-tip] {
+    position: relative;
+  }
+  [data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: #141414;
+    color: var(--color-fg);
+    border: 1px solid #2e2e2e;
+    border-radius: 5px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 400;
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  kbd {
+    font: 11px var(--font-mono);
+    color: var(--color-fg);
+    border: 1px solid var(--color-line2);
+    border-radius: 4px;
+    padding: 1px 6px;
+    justify-self: start;
+  }
+
+  .flash-ring {
+    box-shadow: inset 0 0 0 2px var(--color-fg);
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "crc": [
+    {
+      "crc": 94,
+      "hex": "01"
+    },
+    {
+      "crc": 53,
+      "hex": "ff"
+    },
+    {
+      "crc": 199,
+      "hex": "f0d10302322a"
+    }
+  ],
+  "group": [
+    {
+      "beep": false,
+      "group": "A",
+      "hex": "f0a1070a011b00000000ab",
+      "lamp": {
+        "kind": "off"
+      },
+      "mode": {
+        "kind": "manual",
+        "tenthsBelowFull": 27
+      }
+    },
+    {
+      "beep": true,
+      "group": "B",
+      "hex": "f0a1070b010000010100f5",
+      "lamp": {
+        "kind": "prop"
+      },
+      "mode": {
+        "kind": "manual",
+        "tenthsBelowFull": 0
+      }
+    },
+    {
+      "beep": false,
+      "group": "F",
+      "hex": "f0a1070f015019000200c1",
+      "lamp": {
+        "kind": "fixed",
+        "percent": 25
+      },
+      "mode": {
+        "kind": "manual",
+        "tenthsBelowFull": 80
+      }
+    },
+    {
+      "beep": true,
+      "group": "0",
+      "hex": "f0a10700015a64010200a0",
+      "lamp": {
+        "kind": "fixed",
+        "percent": 100
+      },
+      "mode": {
+        "kind": "manual",
+        "tenthsBelowFull": 90
+      }
+    },
+    {
+      "beep": false,
+      "group": "C",
+      "hex": "f0a1070c00320000008716",
+      "lamp": {
+        "kind": "off"
+      },
+      "mode": {
+        "kind": "ttl",
+        "tenths": -7
+      }
+    },
+    {
+      "beep": false,
+      "group": "D",
+      "hex": "f0a1070d00320000011e62",
+      "lamp": {
+        "kind": "prop"
+      },
+      "mode": {
+        "kind": "ttl",
+        "tenths": 30
+      }
+    },
+    {
+      "beep": true,
+      "group": "9",
+      "hex": "f0a1070903320001000022",
+      "lamp": {
+        "kind": "off"
+      },
+      "mode": {
+        "kind": "off"
+      }
+    }
+  ],
+  "password": [
+    {
+      "nonce": 5,
+      "password": "000000",
+      "text": "949877,Psub,000000",
+      "unixSeconds": 1700000123
+    },
+    {
+      "nonce": 98,
+      "password": "123456",
+      "text": "19001,Psub,123456",
+      "unixSeconds": 1766000999
+    }
+  ],
+  "status": [
+    {
+      "hex": "f0e000010000",
+      "ready": true
+    },
+    {
+      "hex": "f0e000000000",
+      "ready": false
+    },
+    {
+      "hex": "f0a107",
+      "ready": null
+    }
+  ],
+  "text": [
+    {
+      "command": "test",
+      "millis": 42,
+      "text": "42,Test"
+    },
+    {
+      "command": "sync",
+      "millis": 315532800123,
+      "text": "315532800123,Sync"
+    }
+  ],
+  "trigger": [
+    {
+      "beep": false,
+      "hex": "f0a00aff000000000a0a32000051",
+      "modelingLamp": false,
+      "standby": false
+    },
+    {
+      "beep": true,
+      "hex": "f0a00aff010100000a0a320000b6",
+      "modelingLamp": true,
+      "standby": false
+    },
+    {
+      "beep": false,
+      "hex": "f0a00aff000000000a0a32010095",
+      "modelingLamp": false,
+      "standby": true
+    }
+  ]
+}

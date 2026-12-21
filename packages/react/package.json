@@ -1,0 +1,26 @@
+{
+  "name": "@amnar/react",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "React hooks shared by the desktop (DOM) and mobile (React Native) apps.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@amnar/core": "workspace:*",
+    "@amnar/i18n": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "react": "19.3.0",
+    "typescript": "7.1.2"
+  }
+}

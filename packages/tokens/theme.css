@@ -1,0 +1,20 @@
+/* Shared design tokens for desktop (Tailwind 4) and mobile (Uniwind).
+   The only place colors, radii and type families are defined. */
+@theme {
+  --color-bg: #000;
+  --color-fg: #fff;
+  --color-mid: #9a9a9a;
+  --color-dim: #5c5c5c;
+  --color-held: #6b6b6b;
+  --color-off: #444;
+  --color-line: #1c1c1c;
+  --color-line2: #2a2a2a;
+  --color-raised: #0d0d0d;
+  --color-sheet: #0b0b0b;
+  --color-hover: #161616;
+  --color-ttl: #5ad08a;
+  --radius-ctl: 6px;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}

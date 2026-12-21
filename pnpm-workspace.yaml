@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+minimumReleaseAge: 1440
+allowBuilds: {}
+# One React across desktop and mobile (React Native pins the exact version).
+overrides:
+  react: 19.3.0
+  react-dom: 19.3.0
+  '@react-native/metro-config': 0.88.2

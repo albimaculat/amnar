@@ -1,0 +1,59 @@
+{
+  "name": "@amnar/react-native",
+  "version": "0.1.0",
+  "description": "React Native Bluetooth transport for @amnar/core, on react-native-ble-plx: control Godox flashes from iOS and Android.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "godox",
+    "flash",
+    "react-native",
+    "expo",
+    "bluetooth",
+    "ble",
+    "photography"
+  ],
+  "homepage": "https://github.com/albimaculat/amnar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/albimaculat/amnar.git",
+    "directory": "packages/react-native"
+  },
+  "bugs": "https://github.com/albimaculat/amnar/issues",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@amnar/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react-native": ">=0.76",
+    "react-native-ble-plx": ">=3.5"
+  },
+  "devDependencies": {
+    "react-native": "0.88.2",
+    "react-native-ble-plx": "3.5.1",
+    "typescript": "6.0.3"
+  }
+}

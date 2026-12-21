@@ -1,0 +1,26 @@
+{
+  "name": "@amnar/i18n",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "English and Romanian strings shared by the desktop and mobile apps, on i18next.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "react": "19.3.0",
+    "typescript": "7.1.2"
+  },
+  "dependencies": {
+    "i18next": "27.2.15",
+    "react-i18next": "18.0.4"
+  }
+}

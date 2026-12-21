@@ -1,0 +1,60 @@
+# Publishes @amnar/core, @amnar/web and @amnar/react-native to npm with provenance.
+# Runs on a version tag (vX.Y.Z, matching the packages' versions) or by hand as a dry run.
+# Setup and release steps: docs/RELEASING.md.
+name: Publish packages
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Build and pack, but do not publish
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write # npm provenance and trusted publishing (OIDC)
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Tag matches package versions
+        if: github.ref_type == 'tag'
+        run: node scripts/publish-packages.mts --check-tag "$GITHUB_REF_NAME"
+
+      - name: Typecheck and test
+        run: |
+          pnpm --filter @amnar/core --filter @amnar/web --filter @amnar/react-native typecheck
+          pnpm --filter @amnar/core test
+
+      - name: Build
+        run: pnpm build:packages
+
+      - name: Publish
+        env:
+          # Only needed until trusted publishing is configured on npm (docs/RELEASING.md).
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+        run: node scripts/publish-packages.mts $([ "$DRY_RUN" = true ] && echo --dry-run)
