@@ -130,8 +130,9 @@ Want to control Godox flashes from your own JavaScript? Three packages are publi
 npm install @amnar/core @amnar/web
 ```
 
-Each package README has installation, an example and the API. They are released together by the
-[publish workflow](.github/workflows/publish.yml) on a version tag, with npm provenance; see
+Each package README has installation, an example and the API. They are released together: the
+[publish workflow](.github/workflows/publish.yml) stages them on a version tag, with npm
+provenance, and a maintainer approves them with 2FA; see
 [docs/RELEASING.md](docs/RELEASING.md). Locally, `pnpm build:packages` builds them (ESM and type
 declarations, with tsdown).
 

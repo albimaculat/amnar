@@ -1,13 +1,15 @@
-// Publishes the public @amnar packages, used by .github/workflows/publish.yml.
+// Stages the public @amnar packages on npm, used by .github/workflows/publish.yml.
 //
-//   node scripts/publish-packages.mts                 publish every package whose version is new
-//   node scripts/publish-packages.mts --dry-run       pack and run `npm publish --dry-run`
+//   node scripts/publish-packages.mts                 stage every package whose version is new
+//   node scripts/publish-packages.mts --dry-run       pack and run `npm stage publish --dry-run`
 //   node scripts/publish-packages.mts --check-tag v0.1.0
 //                                                    fail unless every package is at 0.1.0
 //
 // Each package is packed with pnpm (which rewrites `workspace:*` and applies publishConfig), then
-// published with npm so provenance and trusted publishing work. Already published versions are
-// skipped, so a re-run after a partial failure is safe. Runs on Node's built-in TypeScript.
+// staged with `npm stage publish`: npm no longer lets CI publish directly past 2FA, so a staged
+// version goes live only after a maintainer approves it with 2FA (npmjs.com → Staged Packages,
+// or `npm stage approve <id>`). Already published versions are skipped. Runs on Node's built-in
+// TypeScript.
 
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -68,11 +70,11 @@ function publish(dryRun: boolean) {
     });
     const tarball = readdirSync(OUT).find((f) => !before.has(f));
     if (!tarball) throw new Error(`pnpm pack produced nothing for ${label}`);
-    const args = ['publish', join(OUT, tarball), '--access', 'public'];
+    const args = ['stage', 'publish', join(OUT, tarball), '--access', 'public'];
     // Provenance is signed by the CI provider; a local run publishes (or dry-runs) without it.
     if (process.env.GITHUB_ACTIONS === 'true') args.push('--provenance');
     if (dryRun) args.push('--dry-run');
-    console.log(`${dryRun ? 'dry run' : 'publish'} ${label}`);
+    console.log(`${dryRun ? 'dry run' : 'stage'} ${label}`);
     execFileSync('npm', args, { stdio: 'inherit' });
   }
 }
