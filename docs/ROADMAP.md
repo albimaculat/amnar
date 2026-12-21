@@ -12,7 +12,7 @@
 - [ ] Mobile on a real phone: development build through EAS (`eas build --profile development`),
       Bluetooth permissions, sheet gestures, haptics.
 
-- [ ] Publish `@amnar/core`, `@amnar/web` and `@amnar/react-native` 0.1.0 to npm.
+- [x] Publish `@amnar/core`, `@amnar/web` and `@amnar/react-native` 0.1.0 to npm (staged, with provenance).
 
 ## Later
 

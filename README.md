@@ -108,8 +108,7 @@ Every package and crate has its own README:
 | [`crates/amnar-cli`](crates/amnar-cli)           | The `amnar` command-line tool.                                                         |
 
 Documentation in [`docs/`](docs): [protocol](docs/PROTOCOL.md),
-[stack and decisions](docs/STACK.md), [releasing the npm packages](docs/RELEASING.md),
-[roadmap](docs/ROADMAP.md).
+[stack and decisions](docs/STACK.md), [roadmap](docs/ROADMAP.md).
 
 The protocol is implemented twice (TypeScript for the apps, Rust for the CLI). Both are checked
 against the same golden vectors in `packages/core/fixtures/protocol-vectors.json`, so they cannot
@@ -132,8 +131,7 @@ npm install @amnar/core @amnar/web
 
 Each package README has installation, an example and the API. They are released together: the
 [publish workflow](.github/workflows/publish.yml) stages them on a version tag, with npm
-provenance, and a maintainer approves them with 2FA; see
-[docs/RELEASING.md](docs/RELEASING.md). Locally, `pnpm build:packages` builds them (ESM and type
+provenance, and a maintainer approves them with 2FA. Locally, `pnpm build:packages` builds them (ESM and type
 declarations, with tsdown).
 
 ## Development

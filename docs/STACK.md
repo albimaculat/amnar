@@ -53,8 +53,7 @@ crates/amnar-cli ── amnar-ble::Trigger ── amnar-protocol
 npm, one shared version, built with tsdown into one ESM file plus bundled declarations. Inside the
 monorepo their `exports` point at the TypeScript sources; `publishConfig` swaps in `dist/` on
 pack. `.github/workflows/publish.yml` stages them on a `vX.Y.Z` tag with npm provenance (a maintainer
-approves with 2FA)
-([RELEASING](RELEASING.md)). Everything else is private.
+approves with 2FA). Everything else is private.
 
 ## Versions
 

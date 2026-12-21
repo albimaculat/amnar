@@ -57,3 +57,6 @@ Thumbs.db
 .impeccable/
 .claude/settings.local.json
 .release/
+
+# Maintainer-only notes
+docs/RELEASING.md

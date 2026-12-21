@@ -1,7 +1,6 @@
 # Stages @amnar/core, @amnar/web and @amnar/react-native on npm with provenance; a maintainer
 # then approves them with 2FA on npmjs.com (Staged Packages) to publish.
 # Runs on a version tag (vX.Y.Z, matching the packages' versions) or by hand as a dry run.
-# Setup and release steps: docs/RELEASING.md.
 name: Publish packages
 
 on:
@@ -55,7 +54,7 @@ jobs:
 
       - name: Stage on npm
         env:
-          # Not needed once trusted publishing is configured on npm (docs/RELEASING.md).
+          # Not needed once trusted publishing is configured on npm.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
         run: node scripts/publish-packages.mts $([ "$DRY_RUN" = true ] && echo --dry-run)
